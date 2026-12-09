@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#eaff4d" />
+  <title>Insight 2026 — Sesi Praktik Topic Cards</title>
+
+  <!-- Bootstrap v5.3.9 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Irish+Grover&family=Poppins:wght@600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --lime: #eaff4d;
+      --lime-dark: #c8d93e;
+      --pink: #df397d;
+      --pink-deep: #b81d63;
+      --pink-light: #f08caf;
+      --yellow: #f8c94d;
+      --olive: #5d793f;
+      --blue: #a5c7e4;
+      --white: #fffdf7;
+      --pure-white: #ffffff;
+      --ink: #1e2538;
+      --ink-dark: #141824;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink-dark);
+      font-family: "Poppins", sans-serif;
+      /* Ganti 'assets/bg-16-9.jpg' sesuai nama & path file background 16:9 kamu */
+      background-color: var(--pink);
+      background-image: url("assets/bg-insight.png");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .game-shell {
+      max-width: 1200px;
+    }
+
+    .brand-label {
+      display: inline-block;
+      padding: 0.42rem 1.45rem;
+      color: var(--pure-white);
+      background: linear-gradient(135deg, #f25596, var(--pink-deep));
+      border: 2.5px solid var(--pure-white);
+      border-radius: 999px;
+      box-shadow: 3px 4px 0 var(--ink-dark);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-shadow: 1px 2px 0 rgba(20, 24, 36, 0.35);
+    }
+
+    /* Variasi warna judul mengikuti gaya teks putih ber-outline/shadow pink pada gambar */
+    h1 {
+      color: var(--pure-white);
+      font-family: "Irish Grover", cursive;
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 1.05;
+      -webkit-text-stroke: 2px var(--pink-deep);
+      paint-order: stroke fill;
+      text-shadow:
+        0 4px 0 var(--pink-deep),
+        4px 7px 0 rgba(20, 24, 36, 0.32);
+    }
+
+    /* Variasi subjudul: putih tegas dengan outline/shadow gelap agar jelas di atas area pink maupun kuning */
+    .subtitle {
+      display: inline-block;
+      padding: 0.25rem 0.9rem;
+      color: var(--pure-white);
+      background: rgba(20, 24, 36, 0.32);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-shadow: 1px 2px 0 rgba(20, 24, 36, 0.55);
+    }
+
+    .pick-card {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      padding: 0;
+      color: inherit;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-radius: 24px;
+      cursor: pointer;
+      perspective: 1000px;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 8px 10px 0 rgba(20, 24, 36, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .pick-card:focus-visible {
+      outline: 4px solid var(--pure-white);
+      outline-offset: 6px;
+    }
+
+    .card-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    .pick-card.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1.5rem;
+      border: 4px solid var(--pure-white);
+      border-radius: 24px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Kartu Depan (Kondisi Tertutup) */
+    .card-back {
+      color: var(--pure-white);
+      background:
+        radial-gradient(circle at 12px 12px, rgba(255, 255, 255, 0.25) 2px, transparent 3px) 0 0 / 24px 24px,
+        linear-gradient(145deg, #ec5790, var(--pink) 65%, #c92868);
+    }
+
+    .card-number {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 1;
+      padding: 0.25rem 0.7rem;
+      color: var(--pink-deep);
+      background: var(--pure-white);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .card-logo {
+      position: relative;
+      z-index: 1;
+      width: 85px;
+      height: 85px;
+      object-fit: contain;
+      filter: drop-shadow(3px 4px 0 rgba(140, 49, 84, 0.6));
+    }
+
+    .card-label {
+      position: relative;
+      z-index: 1;
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-shadow: 1px 2px 0 rgba(20, 24, 36, 0.3);
+    }
+
+    /* Kartu Belakang (Kondisi Terbuka - Topik) */
+    .card-front {
+      color: var(--ink-dark);
+      text-align: center;
+      background: var(--white);
+      border: 4px solid var(--pink);
+      transform: rotateY(180deg);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+    }
+
+    .card-front[data-color="yellow"] {
+      background: #fffae6;
+      border-color: #f3b71b;
+    }
+
+    .card-front[data-color="olive"] {
+      background: #f2f7ed;
+      border-color: var(--olive);
+    }
+
+    .card-front[data-color="blue"] {
+      background: #edf6ff;
+      border-color: #5b9ed6;
+    }
+
+    .card-front[data-color="pink"] {
+      background: #fff0f6;
+      border-color: var(--pink);
+    }
+
+    .card-front strong {
+      font-size: clamp(2rem, 2.7vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      text-transform: uppercase;
+    }
+
+    .card-category {
+      margin-top: 0.6rem;
+      padding: 0.25rem 0.9rem;
+      background: rgba(20, 24, 36, 0.09);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #2b3245;
+    }
+
+    .pick-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Status bawah: teks putih dengan pill gelap agar tetap terbaca di atas bagian bawah background */
+    .game-status {
+      display: inline-block;
+      min-height: 1.6em;
+      padding: 0.35rem 1.2rem;
+      color: var(--pure-white);
+      background: rgba(20, 24, 36, 0.45);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-shadow: 1px 2px 0 rgba(20, 24, 36, 0.6);
+    }
+
+    @media (max-width: 767.98px) {
+      .pick-card {
+        height: 200px;
+      }
+
+      .card-front strong {
+        font-size: 1.6rem;
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+      }
+
+      .game-status {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container game-shell py-4">
+    <header class="text-center mb-4">
+      <div class="brand-label mb-2">INSIGHT 2026 — SESI PRAKTIK</div>
+      <h1 class="mb-2">PILIH KARTU TOPIK</h1>
+      <p class="subtitle mb-0">Klik kartu untuk membuka atau menutup kembali topik tantangan.</p>
+    </header>
+
+    <section aria-label="Enam kartu pilihan topik">
+      <div class="row g-4" id="cardGrid"></div>
+    </section>
+
+    <div class="text-center mt-4">
+      <p id="gameStatus" class="game-status mb-0" aria-live="polite">
+        Silakan pilih kartu di layar.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const cardData = [
+      {
+        title: "Kesetaraan Gender",
+        category: "Isu Sosial",
+        color: "pink",
+      },
+      {
+        title: "Polarisasi Sosial",
+        category: "Dinamika Masyarakat",
+        color: "blue",
+      },
+      {
+        title: "Artificial Intelligence",
+        category: "Teknologi & Masa Depan",
+        color: "yellow",
+      },
+      {
+        title: "Eksploitasi Lingkungan",
+        category: "Isu Lingkungan",
+        color: "olive",
+      },
+      {
+        title: "Cancel Culture",
+        category: "Budaya Digital",
+        color: "pink",
+      },
+      {
+        title: "Krisis Moneter",
+        category: "Ekonomi Global",
+        color: "yellow",
+      },
+    ];
+
+    const cardGrid = document.querySelector("#cardGrid");
+    const gameStatus = document.querySelector("#gameStatus");
+
+    cardData.forEach((item, index) => {
+      const column = document.createElement("div");
+      column.className = "col-12 col-md-6 col-lg-4";
+
+      column.innerHTML = `
+        <button
+          class="pick-card"
+          type="button"
+          aria-label="Buka atau tutup kartu ${index + 1}"
+          data-title="${item.title}"
+        >
+          <span class="card-inner">
+            <span class="card-face card-back">
+              <span class="card-number">KARTU 0${index + 1}</span>
+              <img class="card-logo" src="assets/logo-insight.png" alt="" onError="this.style.display='none'">
+              <span class="card-label">Buka Kartu</span>
+            </span>
+
+            <span class="card-face card-front" data-color="${item.color}">
+              <strong>${item.title}</strong>
+              <span class="card-category">${item.category}</span>
+            </span>
+          </span>
+        </button>
+      `;
+
+      cardGrid.appendChild(column);
+    });
+
+    document.querySelectorAll(".pick-card").forEach((card, index) => {
+      card.addEventListener("click", () => {
+        const isFlipped = card.classList.toggle("is-flipped");
+
+        if (isFlipped) {
+          gameStatus.innerHTML = `Kartu 0${index + 1} Terbuka: <u>${card.dataset.title}</u>`;
+        } else {
+          gameStatus.innerHTML = `Kartu 0${index + 1} Ditutup Kembali.`;
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
